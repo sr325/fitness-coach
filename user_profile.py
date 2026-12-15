@@ -13,7 +13,7 @@ class Profile(BaseModel):
 
 def load_profile() -> Profile | None: 
     if PROFILE_PATH.exists():
-        return Profile.model_validate_json(PROFILE_PATH.read_text)
+        return Profile.model_validate_json(PROFILE_PATH.read_text())
     return None 
 
 def ask_profile() -> Profile: 
